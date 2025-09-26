@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pogino - 성공을 향한 여정</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .greeting {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .username {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+            margin-top: 4px;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000;
+        }
+        
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 12px;
+        }
+        
+        .goal-input {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .goal-input h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .media-buttons {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .media-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .media-btn:hover {
+            background-color: #f8f8f8;
+        }
+        
+        .primary-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #000;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .primary-btn:hover {
+            background-color: #333;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .action-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 123, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 24px;
+            color: #007bff;
+        }
+        
+        .action-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .action-subtitle {
+            font-size: 10px;
+            color: #666;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #000;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        /* 다크 모드 */
+        body.dark {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        
+        body.dark .card {
+            background-color: #1a1a1a;
+            border-color: #333;
+        }
+        
+        body.dark .input-field {
+            background-color: #1a1a1a;
+            border-color: #333;
+            color: #ffffff;
+        }
+        
+        body.dark .media-btn {
+            background-color: #1a1a1a;
+            border-color: #333;
+            color: #ffffff;
+        }
+        
+        body.dark .primary-btn {
+            background-color: #ffffff;
+            color: #000000;
+        }
+        
+        body.dark .action-card {
+            background-color: #1a1a1a;
+            border-color: #333;
+        }
+        
+        body.dark .bottom-nav {
+            background-color: #000000;
+            border-color: #333;
+        }
+        
+        body.dark .theme-toggle:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <div>
+                <div class="greeting">좋은 오후예요 🌤️</div>
+                <div class="username">목표를 향해 나아가는 당신</div>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        </div>
+        
+        <!-- 오늘의 목표 -->
+        <div class="section">
+            <div class="section-title">오늘의 목표</div>
+            <div class="card empty-state">
+                <div class="empty-icon">🎯</div>
+                <div>오늘 확인할 목표가 없습니다</div>
+                <div style="font-size: 14px; margin-top: 8px;">새로운 목표를 설정하고 알림을 추가해보세요</div>
+            </div>
+        </div>
+        
+        <!-- 새로운 목표 설정 -->
+        <div class="section">
+            <div class="card goal-input">
+                <h3>새로운 목표 설정</h3>
+                <input type="text" class="input-field" placeholder="달성하고 싶은 목표를 입력하세요" maxlength="50">
+                <textarea class="input-field" rows="3" placeholder="목표에 대한 자세한 설명을 입력하세요" maxlength="200"></textarea>
+                
+                <select class="input-field">
+                    <option>일일 목표</option>
+                    <option>1년 목표</option>
+                    <option>5년 목표</option>
+                    <option>10년 목표</option>
+                    <option>인생 목표</option>
+                    <option>사용자 정의</option>
+                </select>
+                
+                <div class="media-buttons">
+                    <button class="media-btn">📷 이미지 첨부</button>
+                    <button class="media-btn">🎤 음성 녹음</button>
+                </div>
+                
+                <button class="primary-btn">목표 설정하기</button>
+            </div>
+        </div>
+        
+        <!-- 빠른 작업 -->
+        <div class="section">
+            <div class="section-title">빠른 작업</div>
+            <div class="quick-actions">
+                <div class="action-card">
+                    <div class="action-icon">🎯</div>
+                    <div class="action-title">목표 카테고리</div>
+                    <div class="action-subtitle">장기 목표 관리</div>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">📖</div>
+                    <div class="action-title">목표 일기</div>
+                    <div class="action-subtitle">진행 상황 기록</div>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">🤖</div>
+                    <div class="action-title">AI 코치</div>
+                    <div class="action-subtitle">성공 조언받기</div>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">👥</div>
+                    <div class="action-title">친구 공유</div>
+                    <div class="action-subtitle">목표 공유하기</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 하단 여백 -->
+        <div style="height: 80px;"></div>
+    </div>
+    
+    <!-- 하단 네비게이션 -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div>홈</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">🎯</div>
+            <div>목표</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">📖</div>
+            <div>일기</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">🤖</div>
+            <div>AI 조언</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">👤</div>
+            <div>프로필</div>
+        </a>
+    </div>
+    
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            body.classList.toggle('dark');
+            
+            if (body.classList.contains('dark')) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        // 페이지 로드 시 테마 설정 복원
+        window.addEventListener('load', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+        });
+        
+        // 네비게이션 클릭 이벤트
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 모든 항목에서 active 클래스 제거
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // 클릭된 항목에 active 클래스 추가
+                this.classList.add('active');
+                
+                // 간단한 알림
+                const pageName = this.querySelector('div:last-child').textContent;
+                alert(`${pageName} 페이지로 이동합니다. (데모 버전)`);
+            });
+        });
+        
+        // 목표 설정 버튼 클릭 이벤트
+        document.querySelector('.primary-btn').addEventListener('click', function() {
+            const goalInput = document.querySelector('.input-field');
+            if (goalInput.value.trim()) {
+                alert(`목표 "${goalInput.value}"가 설정되었습니다! 🎉`);
+                goalInput.value = '';
+            } else {
+                alert('목표를 입력해주세요.');
+            }
+        });
+        
+        // 빠른 작업 카드 클릭 이벤트
+        document.querySelectorAll('.action-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.action-title').textContent;
+                alert(`${title} 기능을 이용하시겠습니까? (데모 버전)`);
+            });
+        });
+    </script>
+</body>
+</html>
+
+

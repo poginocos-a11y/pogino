@@ -1,0 +1,23 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "workbench.startupEditor": "none",
+    "window.restoreWindows": "all", 
+    "files.restoreUndoStack": true,
+    "workbench.editor.restoreViewState": true,
+    "explorer.autoReveal": true,
+    "workbench.editor.enablePreview": false,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000
+  },
+  "extensions": {
+    "recommendations": [
+      "dart-code.flutter",
+      "dart-code.dart-code"
+    ]
+  }
+}

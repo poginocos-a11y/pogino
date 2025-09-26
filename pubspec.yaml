@@ -1,0 +1,68 @@
+# Pogino Flutter 앱 설정 파일
+# 이 파일은 앱에 필요한 라이브러리들을 관리합니다
+name: pogino
+description: 목표와 습관을 관리하는 성공 도우미 앱
+
+# 앱 버전 정보
+version: 1.0.0+1
+
+# Flutter SDK 버전 (최신 안정 버전)
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+# 앱에 필요한 라이브러리들 (패키지들)
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # 구글 머티리얼 디자인 아이콘
+  cupertino_icons: ^1.0.2
+  
+  # Firebase 관련 패키지들 (구글 클라우드 서비스)
+  firebase_core: ^2.24.2          # Firebase 기본 설정
+  cloud_firestore: ^4.13.6        # 데이터베이스 (사용자 데이터 저장)
+  firebase_auth: ^4.15.3          # 사용자 로그인/회원가입
+  firebase_storage: ^11.5.6       # 사진/음성 파일 저장
+  firebase_messaging: ^14.7.10    # 푸시 알림 (습관 알림 등)
+  
+  # 상태 관리 (앱의 데이터를 관리하는 도구)
+  provider: ^6.1.1               # 간단하고 이해하기 쉬운 상태 관리
+  
+  # UI 관련 패키지들
+  google_fonts: ^6.1.0          # 예쁜 폰트 사용
+  intl: ^0.18.1                 # 날짜/시간 형식 변환
+  
+  # 미디어 관련 패키지들
+  image_picker: ^1.0.4          # 카메라/갤러리에서 사진 선택
+  permission_handler: ^11.0.1   # 카메라, 마이크 권한 관리
+  record: ^4.4.4                # 음성 녹음 기능
+  audioplayers: ^5.2.1          # 음성 재생 기능
+  
+  # 알림 관련
+  flutter_local_notifications: ^16.2.0  # 로컬 알림 (습관 알림)
+  
+  # 기타 유용한 도구들
+  shared_preferences: ^2.2.2    # 간단한 데이터 저장 (설정 등)
+  http: ^1.1.0                  # 인터넷 통신 (AI API 연결용)
+
+# 개발 중에만 사용하는 도구들
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0        # 코드 품질 검사 도구
+
+# Flutter 설정
+flutter:
+  uses-material-design: true    # 구글 머티리얼 디자인 사용
+  
+  # 앱에서 사용할 이미지 파일들
+  assets:
+    - assets/images/            # 이미지 폴더
+    - assets/icons/             # 아이콘 폴더
+    - assets/audio/             # 오디오 파일 폴더
+
+  # 사용할 폰트 파일들 (나중에 추가 예정)
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf

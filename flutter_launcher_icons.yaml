@@ -1,0 +1,25 @@
+# Flutter Launcher Icons 설정
+# 앱 아이콘을 자동으로 생성하기 위한 설정 파일
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/app_icon.png"
+  min_sdk_android: 21 # Android 최소 SDK 버전
+  
+  # 적응형 아이콘 (Android)
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icons/app_icon_foreground.png"
+  
+  # 웹 아이콘
+  web:
+    generate: true
+    image_path: "assets/icons/app_icon.png"
+    background_color: "#FFFFFF"
+    theme_color: "#000000"
+    
+# 아이콘 생성 명령어:
+# flutter pub get
+# flutter pub run flutter_launcher_icons:main
+
+
